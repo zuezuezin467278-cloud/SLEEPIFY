@@ -1,0 +1,1375 @@
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sleepify ♡ 睡眠管理アプリ</title>
+
+    <meta name="description"
+          content="毎日の睡眠をかわいく記録する、あなたのためのおやすみ日記。">
+
+    <!-- Japanese Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+
+
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%99%3C/text%3E%3C/svg%3E">
+</head>
+
+<body class="sleepify-dashboard-body">
+
+<!-- Navigation -->
+<header class="navbar">
+    <a href="#home" class="brand">🌙 Sleepify ♡</a>
+    <!-- Mobile Hamburger Menu Button -->
+    <button
+            type="button"
+            id="mobile-menu-toggle"
+            class="mobile-menu-toggle"
+            aria-label="メニューを開く"
+            aria-controls="mobile-main-nav"
+            aria-expanded="false">
+        ☰
+    </button>
+    <nav id="mobile-main-nav" aria-label="メインメニュー">
+
+        <a href="#home">
+            <i data-lucide="house"></i>
+            <span>ホーム</span>
+        </a>
+
+        <a href="#home-calendar-card">
+            <i data-lucide="calendar-days"></i>
+            <span>カレンダー</span>
+        </a>
+
+        <a href="#dashboard">
+            <i data-lucide="chart-no-axes-combined"></i>
+            <span>睡眠レポート</span>
+        </a>
+
+        <a href="#history">
+            <i data-lucide="history"></i>
+            <span>睡眠履歴</span>
+        </a>
+
+        <a href="#health-advice">
+            <i data-lucide="leaf"></i>
+            <span>健康アドバイス</span>
+        </a>
+
+        <a href="#sleep-sounds">
+            <i data-lucide="headphones"></i>
+            <span>おやすみサウンド</span>
+        </a>
+
+        <span id="loginStatus" class="login-status">
+    確認中...
+</span>
+        <button type="button" id="logoutBtn" class="logout-btn">
+            ログアウト ♡
+        </button>
+    </nav>
+    <!-- ===== Sidebar Landscape ===== -->
+
+    <div class="sidebar-landscape">
+        <img
+                src="/images/login/dashboard/sidebar-garden.png"
+                alt=""
+                aria-hidden="true">
+    </div>
+<!--    <span id="server-status" class="server-status">-->
+<!--            ● 接続を確認中...-->
+<!--        </span>-->
+</header>
+
+<main>
+
+
+    <!-- ===== SLEEPIFY HOME DASHBOARD ===== -->
+     <section id="home" class="sleepify-home">
+
+        <!-- Welcome Header -->
+
+         <!-- ===== JAPANESE FOUR SEASONS BANNER ===== -->
+         <div class="home-welcome japanese-welcome">
+
+             <div class="welcome-copy">
+
+                 <h1 id="home-greeting">
+                     おかえりなさい ♡
+                 </h1>
+
+                 <p>
+                     Sleepifyで、もっとよい眠りと、<br>
+                     もっと心地よい毎日を。
+                 </p>
+
+             </div>
+
+             <div class="four-seasons">
+
+                 <!-- 春 -->
+                 <div class="season-panel season-spring">
+                     <img src="/images/login/dashboard/spring.png"
+                          alt="春の桜">
+                     <div class="season-label">
+                         <strong>春</strong>
+                         <span>Sakura</span>
+                     </div>
+                 </div>
+
+                 <!-- 夏 -->
+                 <div class="season-panel season-summer">
+                     <img src="/images/login/dashboard/summer.png"
+                          alt="夏の風鈴">
+                     <div class="season-label">
+                         <strong>夏</strong>
+                         <span>Green</span>
+                     </div>
+                 </div>
+
+                 <!-- 秋 -->
+                 <div class="season-panel season-autumn">
+                     <img src="/images/login/dashboard/autumn.png"
+                          alt="秋の紅葉">
+                     <div class="season-label">
+                         <strong>秋</strong>
+                         <span>Maple</span>
+                     </div>
+                 </div>
+
+                 <!-- 冬 -->
+                 <div class="season-panel season-winter">
+                     <img src="/images/login/dashboard/winter.png"
+                          alt="冬の雪景色">
+                     <div class="season-label">
+                         <strong>冬</strong>
+                         <span>Snow</span>
+                     </div>
+                 </div>
+
+             </div>
+
+         </div>
+         <!-- ===== END FOUR SEASONS BANNER ===== -->
+
+
+
+         <!-- Main Dashboard Grid -->
+        <div class="home-dashboard-grid">
+            <!-- ===== Sleep Summary Cards ===== -->
+
+            <article class="home-card home-score summary-score">
+
+                <div class="summary-icon">☾</div>
+
+                <h2>睡眠スコア</h2>
+
+                <div class="sleep-score-circle">
+                    <div class="sleep-score-inner">
+                        <strong id="home-sleep-score">--</strong>
+                        <span>/ 100</span>
+                    </div>
+                </div>
+
+                <p class="sleep-score-caption">
+                    最近の睡眠スコア
+                </p>
+
+            </article>
+
+            <article class="home-card summary-card">
+
+                <div class="summary-icon">◷</div>
+
+                <h2>平均睡眠時間</h2>
+
+                <strong id="score-average">-- h</strong>
+
+                <p>平均の睡眠時間</p>
+
+            </article>
+
+            <article class="home-card summary-card">
+
+                <div class="summary-icon">▦</div>
+
+                <h2>記録日数</h2>
+
+                <strong id="score-days">-- 日</strong>
+
+                <p>睡眠を記録した日数</p>
+
+            </article>
+
+            <article class="home-card summary-card">
+
+                <div class="summary-icon">◎</div>
+
+                <h2>目標達成率</h2>
+
+                <strong id="score-goal">-- %</strong>
+
+                <p>睡眠目標の達成率</p>
+
+            </article>
+
+            <!-- ===== End Sleep Summary Cards ===== -->
+<!--            &lt;!&ndash; ===== Sleep Score Card ===== &ndash;&gt;-->
+<!--            <article class="home-card home-score">-->
+<!--                <h2>🌙 わたしの睡眠スコア</h2>-->
+<!--                <p class="home-card-subtitle">-->
+<!--                    最近の睡眠をチェックしよう ♡-->
+<!--                </p>-->
+
+<!--                <div class="sleep-score-circle">-->
+<!--                    <div class="sleep-score-inner">-->
+<!--                        <strong id="home-sleep-score">&#45;&#45;</strong>-->
+<!--                        <span>/ 100</span>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+<!--                <p class="sleep-score-caption">-->
+<!--                    睡眠記録からスコアを計算します 🌷-->
+<!--                </p>-->
+<!--                &lt;!&ndash; Sleep Score Details &ndash;&gt;-->
+<!--                <div class="sleep-score-details">-->
+
+<!--                    <div class="score-detail">-->
+<!--                        <span>🕒 平均睡眠時間</span>-->
+<!--                        <strong id="score-average">&#45;&#45; h</strong>-->
+<!--                    </div>-->
+
+<!--                    <div class="score-detail">-->
+<!--                        <span>📅 記録した日数</span>-->
+<!--                        <strong id="score-days">&#45;&#45; 日</strong>-->
+<!--                    </div>-->
+
+<!--                    <div class="score-detail">-->
+<!--                        <span>🎯 目標達成率</span>-->
+<!--                        <strong id="score-goal">&#45;&#45; %</strong>-->
+<!--                    </div>-->
+
+<!--                </div>-->
+<!--            </article>-->
+<!--            &lt;!&ndash; ===== End Sleep Score Card ===== &ndash;&gt;-->
+            <!-- ===== Home Calendar Preview ===== -->
+
+            <article class="home-card home-calendar-preview">
+
+                <h2>睡眠カレンダー</h2>
+
+                <div class="preview-calendar-header">
+
+                    <button type="button"
+                            id="preview-calendar-prev"
+                            aria-label="前の月">‹</button>
+
+                    <h3 id="preview-calendar-month">
+                        読み込み中...
+                    </h3>
+
+                    <button type="button"
+                            id="preview-calendar-next"
+                            aria-label="次の月">›</button>
+
+                </div>
+
+                <div class="preview-calendar-weekdays">
+                    <span>日</span>
+                    <span>月</span>
+                    <span>火</span>
+                    <span>水</span>
+                    <span>木</span>
+                    <span>金</span>
+                    <span>土</span>
+                </div>
+
+                <div id="preview-calendar-days"
+                     class="preview-calendar-days">
+                </div>
+
+                <div class="preview-calendar-legend">
+                    <span>● 睡眠記録あり</span>
+                </div>
+
+                <a href="#home-calendar-card"
+                   class="preview-calendar-link">
+                    カレンダーを開く →
+                </a>
+
+            </article>
+
+            <!-- ===== End Home Calendar Preview ===== -->
+            <!-- Weekly Sleep Tracker -->
+            <article class="home-card home-weekly">
+                <h2>🌙 今週の睡眠トラッカー</h2>
+                <p class="home-card-subtitle">
+                    今週の睡眠を振り返ろう ♡
+                </p>
+
+                <div id="home-weekly-days"
+                     class="home-weekly-days">
+                    <p>睡眠データを読み込み中... ☁️</p>
+                </div>
+
+                <div class="home-weekly-summary">
+                    <span>今週の平均睡眠</span>
+                    <strong id="home-weekly-average">--</strong>
+                </div>
+            </article>
+            <!-- ===== Daily Wellness Checklist ===== -->
+
+            <article class="home-card home-wellness">
+
+                <div class="wellness-card-header">
+
+                    <h2>今日のウェルネス</h2>
+
+                    <button type="button"
+                            id="wellness-edit-btn"
+                            class="wellness-edit-btn"
+                            disabled>
+                        <i data-lucide="settings-2"></i>
+                        <span>編集</span>
+                    </button>
+
+                </div>
+
+                <p class="home-card-subtitle">
+                    小さな習慣から、心地よい毎日へ。
+                </p>
+
+                <div class="wellness-progress-header">
+
+                    <span>今日の達成状況</span>
+
+                    <strong id="wellness-percent">0%</strong>
+
+                </div>
+
+                <div class="wellness-progress-track">
+
+                    <div id="wellness-progress-bar"
+                         class="wellness-progress-bar">
+                    </div>
+
+                </div>
+
+                <!-- カスタム習慣一覧 -->
+                <div id="wellness-checklist"
+                     class="wellness-checklist">
+
+                    <p>読み込み中...</p>
+
+                </div>
+
+                <p id="wellness-count"
+                   class="wellness-count"
+                   aria-live="polite">
+                    0 / 0 完了
+                </p>
+
+            </article>
+            <!-- ===== End Daily Wellness Checklist ===== -->
+            <!-- ===== Wellness Edit Modal ===== -->
+
+            <dialog id="wellness-edit-modal"
+                    class="relax-modal wellness-edit-modal"
+                    aria-labelledby="wellness-edit-title">
+
+                <div class="relax-modal-header">
+
+                    <h2 id="wellness-edit-title">
+                        ウェルネス習慣の編集
+                    </h2>
+
+                    <button type="button"
+                            id="wellness-close-btn"
+                            class="relax-modal-close"
+                            aria-label="閉じる">
+                        ×
+                    </button>
+
+                </div>
+
+                <p class="wellness-edit-description">
+                    自分に合った習慣にカスタマイズしましょう。
+                </p>
+
+                <!-- 編集・削除する習慣一覧 -->
+                <div id="wellness-edit-list"
+                     class="wellness-edit-list">
+                </div>
+
+                <!-- 新しい習慣の追加 -->
+                <form id="wellness-add-form"
+                      class="wellness-add-form">
+
+                    <label for="wellness-new-habit">
+                        新しい習慣
+                    </label>
+
+                    <div class="wellness-add-row">
+
+                        <input type="text"
+                               id="wellness-new-habit"
+                               placeholder="例：読書をする"
+                               maxlength="100"
+                               required>
+
+                        <button type="submit"
+                                class="wellness-add-btn">
+                            ＋ 追加
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <p id="wellness-edit-message"
+                   class="wellness-edit-message"
+                   role="status">
+                </p>
+
+                <button type="button"
+                        id="wellness-finish-btn"
+                        class="wellness-finish-btn">
+                    完了
+                </button>
+
+            </dialog>
+
+            <!-- ===== End Wellness Edit Modal ===== -->
+
+
+            <!-- ===== Relax Guide ===== -->
+
+            <article class="home-card home-relax">
+
+                <h2>リラックスガイド</h2>
+
+                <p class="home-card-subtitle">
+                    心と体を整え、心地よい眠りへ。
+                </p>
+
+                <div class="relax-guide-list">
+
+                    <!-- 深呼吸 -->
+                    <button type="button"
+                            class="relax-guide-item"
+                            id="open-breathing-guide">
+
+                        <span class="relax-guide-icon">🌿</span>
+
+                        <div class="relax-guide-text">
+                            <h3>深呼吸</h3>
+                            <p>ゆっくり呼吸して心を整える</p>
+                        </div>
+
+                        <span class="relax-guide-arrow">›</span>
+
+                    </button>
+
+                    <!-- ストレッチ -->
+                    <button type="button"
+                            class="relax-guide-item"
+                            id="open-stretch-guide">
+
+                        <span class="relax-guide-icon">🍃</span>
+
+                        <div class="relax-guide-text">
+                            <h3>ストレッチ</h3>
+                            <p>寝る前に体をやさしくほぐす</p>
+                        </div>
+
+                        <span class="relax-guide-arrow">›</span>
+
+                    </button>
+
+                    <!-- 睡眠サウンド -->
+                    <a href="#sleep-sounds"
+                       class="relax-guide-item">
+
+                        <span class="relax-guide-icon">♫</span>
+
+                        <div class="relax-guide-text">
+                            <h3>睡眠サウンド</h3>
+                            <p>自然の音でリラックスする</p>
+                        </div>
+
+                        <span class="relax-guide-arrow">›</span>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- ===== End Relax Guide ===== -->
+            <!-- ===== Breathing Guide Modal ===== -->
+
+            <dialog id="breathing-modal" class="relax-modal">
+
+                <div class="relax-modal-header">
+
+                    <h2>深呼吸ガイド</h2>
+
+                    <button type="button"
+                            id="close-breathing-guide"
+                            class="relax-modal-close"
+                            aria-label="閉じる">
+                        ×
+                    </button>
+
+                </div>
+
+                <p class="breathing-description">
+                    自分のペースで、ゆっくり呼吸しましょう。
+                </p>
+
+                <!-- 呼吸アニメーション -->
+                <div class="breathing-animation-area">
+
+                    <div id="breathing-circle"
+                         class="breathing-circle">
+
+            <span id="breathing-phase">
+                深呼吸
+            </span>
+
+                    </div>
+
+                </div>
+
+                <!-- タイマー -->
+                <div id="breathing-timer"
+                     class="breathing-timer">
+                    01:00
+                </div>
+
+                <!-- 時間選択 -->
+                <div class="breathing-duration-options">
+
+                    <button type="button"
+                            class="breathing-duration active"
+                            data-duration="60">
+                        1分
+                    </button>
+
+                    <button type="button"
+                            class="breathing-duration"
+                            data-duration="180">
+                        3分
+                    </button>
+
+                    <button type="button"
+                            class="breathing-duration"
+                            data-duration="300">
+                        5分
+                    </button>
+
+                </div>
+
+                <!-- 操作ボタン -->
+                <div class="breathing-controls">
+
+                    <button type="button"
+                            id="breathing-start">
+                        スタート
+                    </button>
+
+                    <button type="button"
+                            id="breathing-reset">
+                        リセット
+                    </button>
+
+                </div>
+
+                <p id="breathing-message"
+                   class="breathing-message"
+                   aria-live="polite">
+                    無理をせず、心地よいペースで行いましょう。
+                </p>
+
+            </dialog>
+
+            <!-- ===== End Breathing Guide Modal ===== -->
+            <!-- ===== Stretch Guide Modal ===== -->
+
+            <dialog id="stretch-modal" class="relax-modal">
+
+                <div class="relax-modal-header">
+
+                    <h2>ストレッチガイド</h2>
+
+                    <button type="button"
+                            id="close-stretch-guide"
+                            class="relax-modal-close"
+                            aria-label="閉じる">
+                        ×
+                    </button>
+
+                </div>
+
+                <p class="stretch-description">
+                    寝る前に、体をやさしくほぐしましょう。
+                </p>
+
+                <div class="stretch-guide-list">
+
+                    <!-- 首 -->
+                    <article class="stretch-guide-card">
+
+                        <span class="stretch-number">01</span>
+
+                        <div class="stretch-guide-content">
+
+                            <h3>首のストレッチ</h3>
+
+                            <p>
+                                肩の力を抜き、首をゆっくり横に
+                                傾けましょう。
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- 肩 -->
+                    <article class="stretch-guide-card">
+
+                        <span class="stretch-number">02</span>
+
+                        <div class="stretch-guide-content">
+
+                            <h3>肩のストレッチ</h3>
+
+                            <p>
+                                肩をゆっくり前後に回して、
+                                体の緊張をほぐしましょう。
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- 腕 -->
+                    <article class="stretch-guide-card">
+
+                        <span class="stretch-number">03</span>
+
+                        <div class="stretch-guide-content">
+
+                            <h3>腕のストレッチ</h3>
+
+                            <p>
+                                腕を無理のない範囲で伸ばし、
+                                ゆっくり力を抜きましょう。
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- リラックス -->
+                    <article class="stretch-guide-card">
+
+                        <span class="stretch-number">04</span>
+
+                        <div class="stretch-guide-content">
+
+                            <h3>全身リラックス</h3>
+
+                            <p>
+                                楽な姿勢で体の力を抜き、
+                                自然な呼吸を続けましょう。
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <button type="button"
+                        id="finish-stretch-guide"
+                        class="stretch-finish-btn">
+                    閉じる
+                </button>
+
+                <p class="stretch-notice">
+                    無理をせず、痛みやめまいを感じたら
+                    すぐに中止してください。
+                </p>
+
+            </dialog>
+
+            <!-- ===== End Stretch Guide Modal ===== -->
+            <!-- ===== Seasonal Recommendation ===== -->
+
+            <article class="home-card home-seasonal">
+
+                <div class="seasonal-header">
+
+                    <h2>季節のおすすめ</h2>
+
+                    <span id="seasonal-badge"
+                          class="seasonal-badge">
+            冬 · WINTER
+        </span>
+
+                </div>
+
+                <!-- 季節の風景画像 -->
+
+                <div class="seasonal-image-wrapper">
+
+                    <img id="seasonal-image"
+                         src="/images/login/dashboard/winter.png"
+                         alt="季節の風景">
+
+                </div>
+
+                <!-- 季節のアドバイス -->
+
+                <div class="seasonal-content">
+
+                    <h3 id="seasonal-title">
+                        静かな冬の夜
+                    </h3>
+
+                    <p id="seasonal-description">
+                        暖かく快適な環境で、
+                        心地よい眠りを迎えましょう。
+                    </p>
+
+                </div>
+
+                <!-- おすすめBGM -->
+
+                <a href="#sleep-sounds"
+                   id="seasonal-sound-link"
+                   class="seasonal-sound-link">
+
+        <span class="seasonal-sound-icon">
+            ♫
+        </span>
+
+                    <div class="seasonal-sound-text">
+
+                        <h4>おすすめBGM</h4>
+
+                        <p id="seasonal-sound-name">
+                            リラックスサウンド
+                        </p>
+
+                    </div>
+
+                    <span class="seasonal-play-icon">
+            ▶
+        </span>
+
+                </a>
+
+            </article>
+
+            <!-- ===== End Seasonal Recommendation ===== -->
+            <!-- ===== User Type Selection ===== -->
+            <article class="home-card home-user-type">
+                <h2>🌷 あなたについて ♡</h2>
+
+                <p class="home-card-subtitle">
+                    あなたに合ったアドバイスをお届けします
+                </p>
+
+                <div class="user-type-options">
+
+                    <button type="button"
+                            class="user-type-btn"
+                            data-user-type="student"
+                            aria-pressed="false">
+                        🎓 学生
+                    </button>
+
+                    <button type="button"
+                            class="user-type-btn"
+                            data-user-type="general"
+                            aria-pressed="false">
+                        🌸 一般ユーザー
+                    </button>
+
+                </div>
+
+                <p id="user-type-message" role="status">
+                    あなたのタイプを選んでね ♡
+                </p>
+
+            </article>
+            <!-- ===== End User Type Selection ===== -->
+
+            <!-- ===== Mood Check ===== -->
+
+            <article class="home-card home-mood">
+
+                <div class="mood-header">
+
+                    <span class="mood-header-icon">☀</span>
+
+                    <h2>今日の気分</h2>
+
+                </div>
+
+                <p class="home-card-subtitle">
+                    今日はどんな気分ですか？
+                </p>
+
+                <div class="home-mood-options">
+
+                    <button type="button"
+                            class="home-mood-btn"
+                            data-mood="great"
+                            aria-pressed="false">
+
+                        <span class="mood-face">😄</span>
+                        <span class="mood-label">とても良い</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="home-mood-btn"
+                            data-mood="good"
+                            aria-pressed="false">
+
+                        <span class="mood-face">🙂</span>
+                        <span class="mood-label">良い</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="home-mood-btn"
+                            data-mood="normal"
+                            aria-pressed="false">
+
+                        <span class="mood-face">😐</span>
+                        <span class="mood-label">普通</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="home-mood-btn"
+                            data-mood="sad"
+                            aria-pressed="false">
+
+                        <span class="mood-face">😔</span>
+                        <span class="mood-label">落ち込み</span>
+
+                    </button>
+
+                    <button type="button"
+                            class="home-mood-btn"
+                            data-mood="tired"
+                            aria-pressed="false">
+
+                        <span class="mood-face">😴</span>
+                        <span class="mood-label">疲れた</span>
+
+                    </button>
+
+                </div>
+
+                <div class="mood-feedback">
+
+                    <span class="mood-feedback-icon">❋</span>
+
+                    <p id="home-mood-message"
+                       class="home-mood-message"
+                       role="status">
+                        今日の気分を選んでください。
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- ===== End Mood Check ===== -->
+
+            <!-- Sleep Analytics -->
+            <article class="home-card home-analytics">
+                <h2>📊 今月の睡眠の推移</h2>
+                <p class="home-card-subtitle">
+                    睡眠時間の変化をチェック
+                </p>
+
+                <div id="home-monthly-chart"
+                     class="home-chart-placeholder">
+                    <p>グラフを準備中... 🌸</p>
+                </div>
+            </article>
+            <!-- Sleep Advice -->
+            <article class="home-card home-advice">
+                <h2>💡 今日の睡眠アドバイス ♡</h2>
+
+                <div class="home-advice-content">
+                    <div class="home-advice-cat">🐱💤</div>
+
+                    <div>
+                        <h3 id="home-tip-title">
+                            ゆっくり休もう 🌙
+                        </h3>
+                        <p id="home-tip-message">
+                            寝る前はリラックスできる
+                            時間をつくってみよう ♡
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Quick Actions -->
+            <article class="home-card home-actions">
+
+                <h2>✨ クイックアクション</h2>
+
+                <div class="home-action-grid">
+
+                    <a href="#home-calendar-card" class="home-action">
+                        🛏️
+                        <span>睡眠を記録</span>
+                    </a>
+
+                    <a href="#dashboard" class="home-action">
+                        📊
+                        <span>レポート</span>
+                    </a>
+
+                    <a href="#history" class="home-action">
+                        🌸
+                        <span>睡眠履歴</span>
+                    </a>
+                    <a href="#home-calendar-card" class="home-action">
+                        📅
+                        <span>カレンダー</span>
+                    </a>
+
+                </div>
+            </article>
+
+        </div>
+    </section>
+    <!-- ===== END HOME DASHBOARD ===== -->
+
+    <!-- ===== HOME SLEEP CALENDAR ===== -->
+    <section class="home-card home-calendar" id="home-calendar-card">
+
+        <div class="calendar-page-heading">
+
+            <h2>
+                <i data-lucide="calendar-days"></i>
+                睡眠カレンダー
+            </h2>
+
+            <p class="home-card-subtitle">
+                睡眠記録と予定をまとめて管理
+            </p>
+
+        </div>
+        <div class="calendar-page-layout">
+            <div class="calendar-main-panel">
+        <!-- Month Navigation -->
+        <div class="calendar-header">
+            <button type="button"
+                    id="calendar-prev"
+                    aria-label="前の月">‹</button>
+
+            <h3 id="calendar-month">読み込み中...</h3>
+
+            <button type="button"
+                    id="calendar-next"
+                    aria-label="次の月">›</button>
+        </div>
+
+        <!-- Weekdays -->
+        <div class="calendar-weekdays">
+            <span>日</span>
+            <span>月</span>
+            <span>火</span>
+            <span>水</span>
+            <span>木</span>
+            <span>金</span>
+            <span>土</span>
+        </div>
+
+        <!-- Calendar Dates -->
+        <div id="calendar-days" class="calendar-days"></div>
+
+        <!-- Legend -->
+        <div class="calendar-legend">
+            <span>🌙 睡眠予定</span>
+            <span>🌸 睡眠記録</span>
+        </div>
+            </div>
+
+        <!-- Selected Date Details -->
+        <div class="calendar-detail">
+            <h3 id="selected-calendar-date">
+                日付を選んでね ♡
+            </h3>
+
+            <div id="calendar-day-details">
+                <p>カレンダーの日付をタップしてね 🌷</p>
+            </div>
+
+            <!-- カレンダーから実際の睡眠を記録 -->
+            <div class="calendar-record-section">
+                <button type="button"
+                        id="add-calendar-record-btn"
+                        class="primary-button">
+                    🌸 睡眠を記録する
+                </button>
+
+                <form id="calendar-record-form" hidden>
+                    <h3>🌸 睡眠記録</h3>
+
+                    <label for="calendar-record-date">記録日</label>
+                    <input type="date"
+                           id="calendar-record-date"
+                           required>
+
+                    <label for="calendar-record-bedtime">就寝日時</label>
+                    <input type="datetime-local"
+                           id="calendar-record-bedtime"
+                           required>
+
+                    <label for="calendar-record-waketime">起床日時</label>
+                    <input type="datetime-local"
+                           id="calendar-record-waketime"
+                           required>
+
+                    <p id="calendar-record-duration">
+                        💤 睡眠時間：--
+                    </p>
+
+                    <button type="submit" class="primary-button">
+                        ♡ 睡眠記録を保存
+                    </button>
+                </form>
+            </div>
+
+
+            <button type="button"
+                    id="add-schedule-btn"
+                    class="primary-button">
+                ＋ 睡眠予定を追加 ♡
+            </button>
+
+            <!-- Schedule Form -->
+            <form id="schedule-form" hidden>
+
+                <h3>🌙 新しい睡眠予定</h3>
+
+                <label for="schedule-title">予定の名前</label>
+                <input type="text" id="schedule-title"
+                       placeholder="例：学校の日" required>
+
+                <label for="schedule-start">開始日</label>
+                <input type="date" id="schedule-start" required>
+
+                <label for="schedule-end">終了日</label>
+                <input type="date" id="schedule-end">
+
+                <label for="schedule-bedtime">寝る時間</label>
+                <input type="time" id="schedule-bedtime" required>
+
+                <label for="schedule-waketime">起きる時間</label>
+                <input type="time" id="schedule-waketime" required>
+
+                <label for="schedule-repeat">繰り返し</label>
+                <select id="schedule-repeat">
+                    <option value="none">繰り返さない</option>
+                    <option value="daily">毎日</option>
+                    <option value="weekly">毎週</option>
+                    <option value="monthly">毎月</option>
+                </select>
+
+                <div id="schedule-weekdays" hidden>
+                    <p>繰り返す曜日を選んでね ♡</p>
+
+                    <label><input type="checkbox" value="SUN"> 日</label>
+                    <label><input type="checkbox" value="MON"> 月</label>
+                    <label><input type="checkbox" value="TUE"> 火</label>
+                    <label><input type="checkbox" value="WED"> 水</label>
+                    <label><input type="checkbox" value="THU"> 木</label>
+                    <label><input type="checkbox" value="FRI"> 金</label>
+                    <label><input type="checkbox" value="SAT"> 土</label>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    ♡ 予定を保存
+                </button>
+
+            </form>
+        </div>
+        </div>
+    </section>
+    <!-- ===== END HOME SLEEP CALENDAR ===== -->
+
+
+
+    <!-- Welcome -->
+    <section class="welcome">
+        <p class="eyebrow">୨୧ WELCOME TO SLEEPIFY ୨୧</p>
+
+        <h2>今日のねむりを、記録しよう 🌷</h2>
+
+        <p>
+            ちょっとずつ、自分の睡眠を知っていこう。<br>
+            無理せず、あなたのペースで大丈夫 ♡
+        </p>
+    </section>
+
+
+
+
+    <!-- About -->
+    <section id="about" class="panel about">
+
+        <p class="eyebrow">୨୧ ABOUT SLEEPIFY ୨୧</p>
+
+        <h2>自分を大切にする、小さな習慣 🌸</h2>
+
+        <p>
+            Sleepifyは、毎日の睡眠を記録して、<br>
+            自分の生活習慣を見直すためのアプリです。<br>
+            自分のペースで、心地よい毎日を目指そう ♡
+        </p>
+
+    </section>
+
+    <!-- ===== Sleep Dashboard ===== -->
+    <section id="dashboard" class="sleep-dashboard">
+
+        <div class="dashboard-heading">
+            <p class="eyebrow">♡ MY SLEEP REPORT ♡</p>
+            <h2>🌙 わたしの睡眠レポート</h2>
+            <p class="muted">
+                毎日のねむりを振り返ってみよう ♡
+            </p>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">🌙</div>
+                <p>平均睡眠時間</p>
+                <h3 id="average-sleep">--</h3>
+                <span>平均の睡眠時間</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🌸</div>
+                <p>記録日数</p>
+                <h3 id="total-records">0日</h3>
+                <span>記録した日数</span>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">☁️</div>
+                <p>目標との差</p>
+                <h3 id="average-debt">--</h3>
+                <span>平均の不足時間</span>
+            </div>
+
+        </div>
+
+        <div class="sleep-chart-card">
+            <h3>📊 7日間の睡眠グラフ</h3>
+            <p class="muted">
+                最近7日間の睡眠時間
+            </p>
+
+            <div id="sleep-weekly-chart"
+                 class="sleep-weekly-chart">
+                <p>睡眠データを読み込み中... 🌙</p>
+            </div>
+        </div>
+
+    </section>
+    <!-- ===== End Sleep Dashboard ===== -->
+
+
+
+
+
+    <section id="history" class="sleep-history">
+        <h2>🌙 わたしの睡眠履歴 ♡</h2>
+        <p>これまでのねむりを振り返ろう 🌸</p>
+
+        <div id="history-list">
+            <p>睡眠記録を読み込み中... ☁️</p>
+        </div>
+    </section>
+
+
+    <!-- ===== HEALTH ADVICE PAGE ===== -->
+    <section id="health-advice" class="health-advice-page" hidden>
+
+        <div class="health-heading">
+            <p class="eyebrow">♡ MY HEALTH & SLEEP CARE ♡</p>
+            <h2>🌿 健康アドバイス</h2>
+            <p>毎日の睡眠と心の健康を大切にしよう ♡</p>
+        </div>
+
+        <div class="health-advice-grid">
+
+            <article class="home-card">
+                <h3>🌙 あなたへの睡眠アドバイス</h3>
+                <p id="health-personal-advice">
+                    あなたに合ったアドバイスを準備中... ♡
+                </p>
+            </article>
+
+            <article class="home-card">
+                <h3>💗 今日の気分と健康</h3>
+                <p id="health-mood-advice">
+                    今日の気分に合わせたヒントをお届けします 🌸
+                </p>
+            </article>
+
+            <article class="home-card">
+                <h3>📊 週間睡眠アドバイス</h3>
+                <p id="health-weekly-advice">
+                    1週間の睡眠記録を分析します ☁️
+                </p>
+            </article>
+
+            <article class="home-card">
+                <h3>🌷 健康的な睡眠習慣</h3>
+                <p>☀️ 朝は自然の光を浴びましょう。</p>
+                <p>🌙 毎日なるべく同じ時間に寝起きしましょう。</p>
+                <p>🫖 寝る前はゆったり過ごしましょう。</p>
+            </article>
+
+        </div>
+
+    </section>
+    <!-- ===== END HEALTH ADVICE PAGE ===== -->
+
+
+    <!-- ===== SLEEP SOUNDS PAGE ===== -->
+    <section id="sleep-sounds" class="sleep-sounds-page" hidden>
+
+        <div class="sounds-heading">
+            <p class="eyebrow">♡ SWEET DREAM SOUNDS ♡</p>
+            <h2>🎵 おやすみサウンド</h2>
+            <p>心地よい音と一緒に、ゆったり過ごそう 🌙</p>
+        </div>
+
+        <div class="sounds-grid">
+
+            <article class="home-card sound-card"
+                     data-sound="rain">
+                <div class="sound-emoji">🌧️</div>
+                <h3>雨の音</h3>
+                <p>やさしい雨音でリラックス ♡</p>
+                <button type="button" class="sound-play-btn"
+                        data-sound="rain">
+                    ▶ 再生
+                </button>
+            </article>
+
+            <article class="home-card sound-card"
+                     data-sound="ocean">
+                <div class="sound-emoji">🌊</div>
+                <h3>波の音</h3>
+                <p>穏やかな波の音を楽しもう ♡</p>
+                <button type="button" class="sound-play-btn"
+                        data-sound="ocean">
+                    ▶ 再生
+                </button>
+            </article>
+
+            <article class="home-card sound-card"
+                     data-sound="forest">
+                <div class="sound-emoji">🌲</div>
+                <h3>森の音</h3>
+                <p>自然の音で心を落ち着けよう 🌿</p>
+                <button type="button" class="sound-play-btn"
+                        data-sound="forest">
+                    ▶ 再生
+                </button>
+            </article>
+
+            <article class="home-card sound-card"
+                     data-sound="relax">
+                <div class="sound-emoji">🌙</div>
+                <h3>リラックス</h3>
+                <p>静かな時間を過ごそう ☁️</p>
+                <button type="button" class="sound-play-btn"
+                        data-sound="relax">
+                    ▶ 再生
+                </button>
+            </article>
+
+        </div>
+
+        <div class="home-card sounds-controls">
+            <h3>🎧 サウンドプレイヤー</h3>
+            <p id="sound-now-playing">
+                サウンドを選んでね ♡
+            </p>
+
+            <label for="sound-volume">🔊 音量</label>
+            <input type="range" id="sound-volume"
+                   min="0" max="100" value="50">
+
+            <h3>⏰ スリープタイマー</h3>
+            <div class="sound-timer-options">
+                <button type="button" data-minutes="15">15分</button>
+                <button type="button" data-minutes="30">30分</button>
+                <button type="button" data-minutes="60">60分</button>
+                <button type="button" data-minutes="0">OFF</button>
+            </div>
+
+            <p id="sound-timer-status">
+                タイマーは設定されていません
+            </p>
+        </div>
+
+    </section>
+    <!-- ===== END SLEEP SOUNDS PAGE ===== -->
+
+</main>
+
+
+<!-- Footer -->
+<footer>
+    <p>♡ Sleepify — おやすみ、また明日 ♡</p>
+    <p>Made with love &amp; moonlight ☾</p>
+</footer>
+
+
+<!-- JavaScript -->
+<script src="/js/app.js" defer></script>
+<script>
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+</script>
+
+
+</body>
+</html>

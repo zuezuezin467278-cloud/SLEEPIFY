@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sleepify | ログイン</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="sleepify-auth-body">
+
+<main class="sleepify-auth-page">
+
+<!--    &lt;!&ndash; Girl & Cat Illustration &ndash;&gt;-->
+<!--    <div class="sleepify-illustration">-->
+<!--        <img src="images/login/japanese-garden.png">-->
+<!--    </div>-->
+
+    <!-- Sleepify Logo -->
+    <div class="sleepify-auth-brand">
+        <h1>☾ Sleepify ♡</h1>
+        <p>Sleep Well, Study & Work Better</p>
+    </div>
+
+    <!-- Login / Register Card -->
+    <div class="sleepify-auth-card">
+
+        <!-- Tabs -->
+        <div class="sleepify-auth-tabs">
+            <a href="#"
+               id="show-login"
+               class="sleepify-auth-tab active">
+                ログイン
+            </a>
+
+            <a href="#"
+               id="show-register"
+               class="sleepify-auth-tab">
+                新規登録
+            </a>
+        </div>
+
+        <!-- Login Section -->
+        <section id="login-section">
+
+            <form id="login-form">
+
+                <div class="sleepify-input-group">
+                    <span aria-hidden="true">✉</span>
+                    <input type="email"
+                           id="login-email"
+                           placeholder="メールアドレス"
+                           autocomplete="email"
+                           required>
+                </div>
+
+<!--                <div class="sleepify-input-group">-->
+<!--                    <span aria-hidden="true">♧</span>-->
+<!--                    <input type="password"-->
+<!--                           id="login-password"-->
+<!--                           placeholder="パスワード"-->
+<!--                           autocomplete="current-password"-->
+<!--                           required>-->
+<!--                </div>-->
+
+                <div class="sleepify-input-group">
+                    <span aria-hidden="true">🔒</span>
+
+                    <input type="password"
+                           id="login-password"
+                           placeholder="パスワード"
+                           autocomplete="current-password"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-target="login-password"
+                            aria-label="パスワードを表示"
+                            aria-pressed="false">
+                        👁
+                    </button>
+                </div>
+
+
+                <div class="sleepify-auth-options">
+                    <label>
+                        <input type="checkbox"
+                               id="remember-me">
+                        ログイン状態を保持する
+                    </label>
+                </div>
+
+                <button type="submit"
+                        class="sleepify-auth-submit">
+                    ログイン →
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Register Section -->
+        <section id="register-section" hidden>
+
+            <form id="register-form">
+
+                <div class="sleepify-input-group">
+                    <span aria-hidden="true">♡</span>
+                    <input type="text"
+                           id="register-username"
+                           placeholder="ユーザー名"
+                           maxlength="50"
+                           autocomplete="username"
+                           required>
+                </div>
+
+                <div class="sleepify-input-group">
+                    <span aria-hidden="true">✉</span>
+                    <input type="email"
+                           id="register-email"
+                           placeholder="メールアドレス"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <div class="sleepify-input-group">
+                    <span aria-hidden="true">🔒</span>
+
+                    <input type="password"
+                           id="register-password"
+                           placeholder="パスワード（12文字以上）"
+                           minlength="12"
+                           maxlength="128"
+                           autocomplete="new-password"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-target="register-password"
+                            aria-label="パスワードを表示"
+                            aria-pressed="false">
+                        👁
+                    </button>
+                </div>
+
+                <button type="submit"
+                        class="sleepify-auth-submit">
+                    新規登録 →
+                </button>
+
+            </form>
+
+        </section>
+
+<!--        <p class="sleepify-auth-footer">-->
+<!--            🐾 Sweet dreams with Sleepify ♡-->
+<!--        </p>-->
+
+        <div class="sleepify-japan-decoration"
+             aria-hidden="true">
+
+            <svg viewBox="0 0 420 115"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <!-- Mountains -->
+                <path d="M0 100 Q55 88 105 55
+                 Q125 43 150 63 L220 115 H0Z"
+                      fill="#b5cfa7"/>
+
+                <path d="M170 115 Q235 80 288 60
+                 Q303 53 320 65 L420 102 V115Z"
+                      fill="#d4e2cb"/>
+
+                <path d="M0 110 Q100 90 170 103
+                 T420 105 V115 H0Z"
+                      fill="#e4ecdf"/>
+
+                <!-- Japanese Torii -->
+                <g fill="#71966a">
+
+                    <path d="M176 39 Q210 47 244 39
+                     L242 46 Q210 53 178 46Z"/>
+
+                    <rect x="183" y="58"
+                          width="54" height="5"/>
+
+                    <path d="M188 46 L195 46
+                     L192 99 L185 99Z"/>
+
+                    <path d="M225 46 L232 46
+                     L235 99 L228 99Z"/>
+
+                    <rect x="207" y="48"
+                          width="6" height="12"/>
+
+                </g>
+
+                <!-- Sakura Petals -->
+                <g fill="#efb6c4">
+                    <ellipse cx="47" cy="30" rx="4" ry="7"
+                             transform="rotate(-25 47 30)"/>
+
+                    <ellipse cx="85" cy="54" rx="4" ry="7"
+                             transform="rotate(35 85 54)"/>
+
+                    <ellipse cx="335" cy="24" rx="4" ry="7"
+                             transform="rotate(-30 335 24)"/>
+
+                    <ellipse cx="369" cy="65" rx="4" ry="7"
+                             transform="rotate(45 369 65)"/>
+                </g>
+
+            </svg>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+<script src="js/auth.js"></script>
+
+</body>
+</html>
